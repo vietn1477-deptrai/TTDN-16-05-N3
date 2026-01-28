@@ -20,7 +20,7 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','quan_ly_nhan_su'],
+    'depends': ['base','quan_ly_nhan_su','quan_ly_khach_hang'],
 
     # always loaded
     'data': [

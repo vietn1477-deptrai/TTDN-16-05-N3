@@ -9,9 +9,15 @@ class DuAn(models.Model):
 
     ten_du_an = fields.Char(string='Tên Dự Án', required=True)
     mo_ta = fields.Text(string='Mô Tả')
-    # tien_do_du_an = fields.Float(string="Tiến Độ Dự Án (%)", compute="_compute_tien_do", store=True)
     
-    nguoi_phu_trach_id = fields.Many2one('nhan_vien', string='Người Phụ Trách', ondelete='set null')
+    # Tích hợp với Khách Hàng
+    khach_hang_ids = fields.Many2many('customer', 'customer_du_an_rel', 'du_an_id', 'customer_id', string='Khách Hàng Liên Quan', help="Các khách hàng liên quan đến dự án")
+    
+    # Thông tin ảnh và tài liệu
+    anh_du_an = fields.Binary("Ảnh Dự Án", attachment=True, help="Ảnh minh họa cho dự án")
+    logo_du_an = fields.Binary("Logo Dự Án", attachment=True, help="Logo của dự án")
+    
+    nguoi_phu_trach_id = fields.Many2one('nhan_vien', string='Người Phụ Trách', ondelete='set null', tracking=True)
 
     nhan_vien_ids = fields.Many2many('nhan_vien', 'du_an_nhan_vien_rel', 'du_an_id', 'nhan_vien_id', string='Nhân Viên Tham Gia')
 

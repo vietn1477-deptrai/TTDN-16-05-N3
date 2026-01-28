@@ -24,11 +24,16 @@
         <field name="arch" type="xml">
             <form string="Dự Án">
                 <sheet>
+                    <group col="2" string="Hình Ảnh Dự Án">
+                        <field name="logo_du_an" widget="image" class="oe_avatar" options="{'size': [90, 90]}"/>
+                        <field name="anh_du_an" widget="image"/>
+                    </group>
                     <group col="4">
                         <field name="ten_du_an"/>
                         <field name="mo_ta"/>
                         <field name="nguoi_phu_trach_id"/>
                         <field name="nhan_vien_ids" widget="many2many_tags"/>
+                        <field name="khach_hang_ids" widget="many2many_tags" options="{'no_create': True}"/>
                         <field name="tien_do_du_an"/>
                         <field name="phan_tram_du_an" widget="progressbar"/>
                     </group>
@@ -38,6 +43,7 @@
                             <field name="cong_viec_ids">
                                 <tree editable="bottom">
                                     <field name="ten_cong_viec"/>
+                                    <field name="do_uu_tien" widget="badge" decoration-danger="do_uu_tien == 'khan_cap'" decoration-warning="do_uu_tien == 'cao'"/>
                                     <field name="thoi_gian_con_lai"/>
                                     <field name="phan_tram_cong_viec" string="Phần Trăm Công Việc" widget="progressbar"/> 
                                 </tree>

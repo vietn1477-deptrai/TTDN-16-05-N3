@@ -22,9 +22,17 @@
         <field name="arch" type="xml">
             <form string="Công Việc Của Nhân Viên">
                 <sheet>
+                    <group col="2" string="Hình Ảnh &amp; Tài Liệu">
+                        <field name="anh_cong_viec" widget="image" class="oe_avatar" options="{'size': [90, 90]}"/>
+                        <group>
+                            <field name="tai_lieu_dinh_kem" filename="ten_tai_lieu"/>
+                            <field name="ten_tai_lieu" invisible="1"/>
+                        </group>
+                    </group>
                     <group col="4">
                         <field name="ten_cong_viec" string="Tên Công Việc"/>
                         <field name="du_an_id" string="Dự Án"/>
+                        <field name="do_uu_tien" widget="badge" decoration-danger="do_uu_tien == 'khan_cap'" decoration-warning="do_uu_tien == 'cao'"/>
                         <field name="nhan_vien_ids" widget="many2many_tags"/>
                         <field name="han_chot" string="Hạn Chót" widget="datetime"/>
                         <field name="giai_doan_id" string="Giai Đoạn"/>

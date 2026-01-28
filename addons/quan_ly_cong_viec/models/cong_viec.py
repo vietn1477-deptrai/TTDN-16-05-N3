@@ -10,6 +10,19 @@ class CongViec(models.Model):
     ten_cong_viec = fields.Char(string='Tên Công Việc' )
     mo_ta = fields.Text(string='Mô Tả')
     du_an_id = fields.Many2one('du_an', string='Dự Án', required=True, ondelete='cascade')
+    
+    # Thêm trường ảnh và tài liệu đính kèm
+    anh_cong_viec = fields.Binary("Ảnh Công Việc", attachment=True, help="Ảnh minh họa cho công việc")
+    tai_lieu_dinh_kem = fields.Binary("Tài Liệu Đính Kèm", attachment=True, help="Tài liệu liên quan đến công việc")
+    ten_tai_lieu = fields.Char("Tên Tài Liệu", help="Tên file tài liệu đính kèm")
+    
+    # Độ ưu tiên
+    do_uu_tien = fields.Selection([
+        ('thap', 'Thấp'),
+        ('trung_binh', 'Trung Bình'),
+        ('cao', 'Cao'),
+        ('khan_cap', 'Khẩn Cấp'),
+    ], string='Độ Ưu Tiên', default='trung_binh', tracking=True)
 
     nhan_vien_ids = fields.Many2many('nhan_vien', 'cong_viec_nhan_vien_rel', 'cong_viec_id', 'nhan_vien_id', string='Nhân Viên Tham Gia')
 
